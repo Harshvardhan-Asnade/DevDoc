@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDocs by Harshvardhan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        success: "#22c55e",
+                        accent: "#fbbf24"
+                    },
+                    fontFamily: {
+                        display: "Be Vietnam Pro"
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        lg: "2rem",
+                        xl: "3rem",
+                        full: "9999px"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .nav-link.active {
+            color: #1173d4;
+            font-weight: 600;
+        }
+        .doc-sidebar {
+            position: sticky;
+            top: 5rem;
+            max-height: calc(100vh - 6rem);
+            overflow-y: auto;
+        }
+        .doc-sidebar a.active {
+            color: #1173d4;
+            font-weight: 600;
+            background-color: rgba(17, 115, 212, 0.1);
+        }
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .backdrop {
+            display: none;
+        }
+        .backdrop.open {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+    <!-- Mobile Menu Backdrop -->
+    <div class="backdrop fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg z-50 p-4">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 text-primary">
+                    <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">DevDocs</h2>
+            </div>
+            <button id="close-menu" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-4">
+ 
+            <a class="nav-link text-base font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary py-2" href="#" data-page="projects">Projects</a>
+             <a class="nav-link text-base font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary py-2" href="#" data-page="about">About</a>
+            <a class="nav-link text-base font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary py-2" href="#" data-page="contact">Contact</a>
+        </nav>
+    </div>
+
+    <div class="flex min-h-screen flex-col">
+        <!-- Header -->
+        <header class="bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-30">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 text-primary">
+                            <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-white" href="#" data-page="home">DevDocs </h2>
+                    </div>
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="nav-link text-sm font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary" href="#" data-page="home">Home</a>
+                        <a class="nav-link text-sm font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary" href="#" data-page="projects">Projects</a>
+                         <a class="nav-link text-sm font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary" href="#" data-page="about">About</a>
+                        <a class="nav-link text-sm font-medium hover:text-primary transition-colors text-gray-600 dark:text-gray-300 dark:hover:text-primary" href="#" data-page="contact">Contact</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <button id="dark-mode-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-moon dark:hidden"></i>
+                            <i class="fas fa-sun hidden dark:block"></i>
+                        </button>
+                        <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="relative flex items-center justify-center min-h-[60vh] md:min-h-[70vh] bg-cover bg-center bg-no-repeat py-20 px-4 sm:px-6 lg:px-8">
+                    <div class="absolute inset-0 bg-background-light/30 dark:bg-background-dark/70"></div>
+                    <div class="relative z-10 text-center flex flex-col items-center max-w-3xl mx-auto">
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter text-gray-900 dark:text-white">
+                            Welcome to DevDocs For Harshvardhan
+                        </h1>
+                        <p class="mt-4 max-w-2xl text-base sm:text-lg text-gray-700 dark:text-gray-300">
+                            Explore comprehensive documentation for all my projects. Find detailed guides, API references, and examples to help you integrate and utilize my work effectively.
+                        </p>
+                        <a class="mt-8 inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary text-white text-base font-bold shadow-lg hover:bg-primary/90 transition-transform transform hover:scale-105" href="#" data-page="projects">
+                            Explore Projects
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Projects -->
+                <div class="container mx-auto px-4 py-16">
+                    <h2 class="text-3xl font-bold text-center mb-12 text-gray-900 dark:text-white">Featured Projects</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                            <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                <i class="fas fa-seedling text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">AgroTrace</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Blockchain-powered supply chain platform for agricultural product tracking.</p>
+                            <a href="#" data-page="agrotrace" class="text-primary font-semibold hover:underline">View Documentation</a>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                            <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                <i class="fas fa-bolt text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">QuickPost</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Instant sharing platform for dynamic communities with AI-powered features.</p>
+                            <a href="#" data-page="quickpost" class="text-primary font-semibold hover:underline">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Page -->
+            <section id="projects" class="page">
+                <div class="mx-auto max-w-screen-xl px-4 py-12 sm:px-6 lg:px-8">
+                    <div class="mb-12 text-center">
+                        <h2 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">My Projects</h2>
+                        <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">
+                            Explore the documentation for all my projects. Each project has its own dedicated documentation site with detailed guides, API references, and support resources.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                        <!-- AgroTrace Card -->
+                        <div class="group flex flex-col overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white dark:bg-gray-800/50">
+                            <a class="block" href="#" data-page="agrotrace">
+                                <div class="aspect-video w-full bg-cover bg-center bg-gradient-to-br from-green-100 to-green-300 dark:from-green-800 dark:to-green-600 flex items-center justify-center">
+                                    <i class="fas fa-seedling text-5xl text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <div class="p-6"> 
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">AgroTrace</h3>
+                                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Blockchain-powered supply chain platform for agricultural product tracking.</p>
+                                </div>
+                            </a>
+                            <div class="mt-auto p-6 pt-0">
+                                <a class="inline-flex items-center gap-2 rounded-md bg-primary/10 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30" href="#" data-page="agrotrace">
+                                    View Docs
+                                    <i class="fas fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- QuickPost Card -->
+                        <div class="group flex flex-col overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white dark:bg-gray-800/50">
+                            <a class="block" href="#" data-page="quickpost">
+                                <div class="aspect-video w-full bg-cover bg-center bg-gradient-to-br from-blue-100 to-blue-300 dark:from-blue-800 dark:to-blue-600 flex items-center justify-center">
+                                    <i class="fas fa-bolt text-5xl text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">QuickPost</h3>
+                                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Instant sharing platform for dynamic communities with AI-powered features.</p>
+                                </div>
+                            </a>
+                            <div class="mt-auto p-6 pt-0">
+                                <a class="inline-flex items-center gap-2 rounded-md bg-primary/10 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30" href="#" data-page="quickpost">
+                                    View Docs
+                                    <i class="fas fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project Gamma -->
+                        <div class="group flex flex-col overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white dark:bg-gray-800/50">
+                            <a class="block" href="#">
+                                <div class="aspect-video w-full bg-cover bg-center bg-gradient-to-br from-purple-100 to-purple-300 dark:from-purple-800 dark:to-purple-600 flex items-center justify-center">
+                                    <i class="fas fa-cube text-5xl text-purple-600 dark:text-purple-400"></i>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Project Gamma</h3>
+                                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">A set of tools for building and deploying web applications.</p>
+                                </div>
+                            </a>
+                            <div class="mt-auto p-6 pt-0">
+                                <a class="inline-flex items-center gap-2 rounded-md bg-primary/10 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30" href="#">
+                                    View Docs
+                                    <i class="fas fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AgroTrace Documentation Page -->
+            <section id="agrotrace" class="page">
+                <div class="container mx-auto px-4 py-8">
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <!-- Sidebar -->
+                        <div class="lg:w-1/4">
+                            <div class="doc-sidebar bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">AgroTrace Docs</h3><!-- Demo Image -->
+
+
+                                <nav class="space-y-2">
+                                    <a href="#agrotrace-overview" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Overview</a>
+                                    <a href="#agrotrace-team" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Team Members</a>
+                                    <a href="#agrotrace-hackathon" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Hackathon Details</a>
+                                    <a href="#agrotrace-features" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Key Features</a>
+                                    <a href="#agrotrace-structure" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Project Structure</a>
+                                    <a href="#agrotrace-setup" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Setup & Installation</a>
+                                    <a href="#agrotrace-usage" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Usage Guide</a>
+                                    <a href="#agrotrace-techstack" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Tech Stack</a>
+                                    <a href="#agrotrace-vision" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Vision</a>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="lg:w-3/4">
+                            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8 space-y-12">
+                                <!-- Header -->
+                                <div class="text-center border-b border-gray-200 dark:border-gray-700 pb-8">
+                                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">AgroTrace Documentation</h1>
+                                    <p class="text-lg text-gray-700 dark:text-gray-300 max-w-3xl mx-auto">Blockchain-powered supply chain platform bringing transparency, authenticity, and trust to agricultural product tracking.</p>
+                                </div>
+<img src="AgroTrace Documentation.png"Project Demo > 
+
+
+                                <!-- Overview -->
+                                <section id="agrotrace-overview" class="scroll-mt-24"> 
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">📌 Project Overview</h2>
+                                    <p class="text-gray-700 dark:text-gray-300 mb-4">AgroTrace is a <strong>blockchain-powered supply chain platform</strong> that brings <strong>transparency, authenticity, and trust</strong> to agricultural product tracking. Using <strong>Ethereum smart contracts</strong>, every transaction is recorded on a <strong>tamper-proof ledger</strong>, enabling stakeholders to verify the product journey.</p>
+                                    <blockquote class="border-l-4 border-success pl-4 italic my-4 text-green-700 dark:text-green-300">🚀 Developed by Team Algro for Hackathon 6.0 under the Software Category.</blockquote>
+                                </section>
+
+                                <!-- Team -->
+                                <section id="agrotrace-team" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">👥 Team Members</h2>
+                                    <div class="overflow-x-auto">
+                                        <table class="table-auto w-full bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                            <thead class="bg-primary text-white">
+                                                <tr>
+                                                    <th class="py-3 px-4 text-left">Name</th>
+                                                    <th class="py-3 px-4 text-left">Role</th>
+                                                    <th class="py-3 px-4 text-left">Email</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Harshvardhan Asnade</td><td class="py-3 px-4">Team Leader</td><td class="py-3 px-4"><a href="mailto:harshasnade1@gmail.com" class="text-primary hover:underline">harshasnade1@gmail.com</a></td></tr>
+                                                <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Vaishnavi Baban Tupe</td><td class="py-3 px-4">Member</td><td class="py-3 px-4"><a href="mailto:vaishutupe8@gmail.com" class="text-primary hover:underline">vaishutupe8@gmail.com</a></td></tr>
+                                                <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Mayank Singh</td><td class="py-3 px-4">Member</td><td class="py-3 px-4"><a href="mailto:mayankbrawler@gmail.com" class="text-primary hover:underline">mayankbrawler@gmail.com</a></td></tr>
+                                                <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Suyash Lahure</td><td class="py-3 px-4">Member</td><td class="py-3 px-4"><a href="mailto:suyashlahure@gmail.com" class="text-primary hover:underline">suyashlahure@gmail.com</a></td></tr>
+                                                <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Prince Raj</td><td class="py-3 px-4">Member</td><td class="py-3 px-4"><a href="mailto:prince271004@gmail.com" class="text-primary hover:underline">prince271004@gmail.com</a></td></tr>
+                                                <tr><td class="py-3 px-4">Mandal Sathwik</td><td class="py-3 px-4">Member</td><td class="py-3 px-4"><a href="mailto:mandalkrish480@gmail.com" class="text-primary hover:underline">mandalkrish480@gmail.com</a></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </section>
+
+                                <!-- Hackathon Details -->
+                                <section id="agrotrace-hackathon" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🏆 Hackathon Details</h2>
+                                    <ul class="list-disc ml-6 space-y-2 text-gray-700 dark:text-gray-300">
+                                        <li><strong>Event:</strong> Hackathon 6.0</li>
+                                        <li><strong>Theme:</strong> Blockchain-Based Supply Chain Transparency for Agricultural Produce</li>
+                                        <li><strong>Category:</strong> Software</li>
+                                        <li><strong>Team Name:</strong> Algro</li>
+                                    </ul>
+                                </section>
+
+                                <!-- Features -->
+                                <section id="agrotrace-features" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🧩 Key Features</h2>
+                                    <ul class="list-disc ml-6 space-y-2 text-gray-700 dark:text-gray-300">
+                                        <li>Blockchain-based product traceability</li>
+                                        <li>Role-based access (Farmer, Distributor, Retailer, Consumer)</li>
+                                        <li>Transparent and tamper-proof transactions</li>
+                                        <li>Real-time product journey visualization</li>
+                                        <li>Simple and intuitive web interface</li>
+                                    </ul>
+                                </section>
+
+                                <!-- Project Structure -->
+                                <section id="agrotrace-structure" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🏗️ Project Structure</h2>
+                                    <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto text-sm text-gray-800 dark:text-gray-200">
+AgroTrace/
+├── contracts/
+│   ├── Lock.sol
+│   └── SimpleStorage.sol
+├── frontend/
+│   ├── app.js
+│   ├── consumer.html
+│   ├── distributor.html
+│   ├── farmer.html
+│   ├── retailer.html
+│   ├── index.html
+│   ├── contract.js
+│   ├── contractData.json
+│   ├── login.html
+│   ├── landing-styles.css
+│   ├── signup-styles.css
+│   └── assets/
+│       ├── logo.svg
+│       └── logo-light.svg
+├── ignition/
+│   └── modules/
+│       └── Lock.js
+├── scripts/
+│   └── deploy.js
+├── test/
+│   └── Lock.js
+├── DOCUMENTATION.md
+├── hardhat.config.js
+├── package.json
+├── package-lock.json
+└── README.md
+                                    </pre>
+                                </section>
+
+                                <!-- Setup & Installation -->
+                                <section id="agrotrace-setup" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">⚙️ Setup & Installation</h2>
+                                    <h3 class="text-xl font-medium mb-2 text-gray-800 dark:text-gray-200">🧠 Prerequisites</h3>
+                                    <ul class="list-disc ml-6 space-y-1 text-gray-700 dark:text-gray-300 mb-4">
+                                        <li>Node.js & npm</li>
+                                        <li>Hardhat</li>
+                                        <li>MetaMask (for contract interaction)</li>
+                                    </ul>
+                                    <h3 class="text-xl font-medium mt-4 mb-2 text-gray-800 dark:text-gray-200">💻 Installation Steps</h3>
+                                    <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto text-sm text-gray-800 dark:text-gray-200">
+git clone https://github.com/Harshvardhan-Asnade/AgroTrace-By-Team-Algro--Hackathon-6.0-Version-2.git
+cd AgroTrace-By-Team-Algro--Hackathon-6.0-Version-2
+npm install
+                                    </pre>
+                                </section>
+
+                                <!-- Usage Guide -->
+                                <section id="agrotrace-usage" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🚀 Usage Guide</h2>
+                                    <ol class="list-decimal ml-6 space-y-4 text-gray-700 dark:text-gray-300">
+                                        <li>Start the local blockchain node:
+                                            <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto text-sm text-gray-800 dark:text-gray-200 mt-2">npx hardhat node</pre>
+                                        </li>
+                                        <li>Deploy the smart contracts:
+                                            <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto text-sm text-gray-800 dark:text-gray-200 mt-2">npx hardhat run scripts/deploy.js --network localhost</pre>
+                                        </li>
+                                        <li>Start the frontend server:
+                                            <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto text-sm text-gray-800 dark:text-gray-200 mt-2">cd frontend
+npx http-server</pre>
+                                        </li>
+                                        <li>Access the app: <a href="http://localhost:8080" class="text-primary hover:underline">http://localhost:8080</a></li>
+                                    </ol>
+                                </section>
+
+                                <!-- Tech Stack -->
+                                <section id="agrotrace-techstack" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🧠 Tech Stack</h2>
+                                    <table class="table-auto w-full bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <thead class="bg-primary text-white">
+                                            <tr>
+                                                <th class="py-3 px-4 text-left">Layer</th>
+                                                <th class="py-3 px-4 text-left">Technologies Used</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Blockchain</td><td class="py-3 px-4">Solidity, Hardhat, Ethereum</td></tr>
+                                            <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Frontend</td><td class="py-3 px-4">HTML, CSS, JavaScript</td></tr>
+                                            <tr class="border-b dark:border-gray-600"><td class="py-3 px-4">Tools</td><td class="py-3 px-4">Node.js, Hardhat Ignition, HTTP-Server</td></tr>
+                                            <tr><td class="py-3 px-4">Version Control</td><td class="py-3 px-4">Git & GitHub</td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <!-- Vision -->
+                                <section id="agrotrace-vision" class="scroll-mt-24 text-center border-t border-gray-200 dark:border-gray-700 pt-8">
+                                    <h3 class="text-2xl font-semibold mb-3 text-gray-900 dark:text-white">🌟 Vision</h3>
+                                    <p class="italic mb-4 text-gray-700 dark:text-gray-300">"Empowering farmers, ensuring trust, and building transparency with Blockchain."</p>
+                                    <div class="w-28 h-28 mx-auto bg-gradient-to-br from-green-100 to-green-300 dark:from-green-800 dark:to-green-600 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-seedling text-4xl text-green-600 dark:text-green-400"></i>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QuickPost Documentation Page -->
+            <section id="quickpost" class="page">
+                <div class="container mx-auto px-4 py-8">
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <!-- Sidebar -->
+                        <div class="lg:w-1/4">
+                            <div class="doc-sidebar bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">QuickPost Docs</h3>
+                                <nav class="space-y-2">
+                                    <a href="#quickpost-overview" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Overview</a>
+                                    <a href="#quickpost-team" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Team Members</a>
+                                    <a href="#quickpost-problem" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Problem & Solution</a>
+                                    <a href="#quickpost-features" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Key Features</a>
+                                    <a href="#quickpost-techstack" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Tech Stack</a>
+                                    <a href="#quickpost-setup" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Quick Start</a>
+                                    <a href="#quickpost-future" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">Future Scope</a>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="lg:w-3/4">
+                            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8 space-y-8">
+                                <!-- Header -->
+                                <div class="text-center border-b border-gray-200 dark:border-gray-700 pb-8">
+                                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">⚡ QuickPost</h1>
+                                    <p class="text-lg text-gray-700 dark:text-gray-300">Instant Sharing for Dynamic Communities. Developed by <strong>Team Algro</strong> at Hackathon Node India.</p>
+                                </div>
+
+                                <!-- Team -->
+                                <section id="quickpost-team" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">👥 Team Members</h2>
+                                    <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
+                                        <li>Harshvardhan Asnade</li>
+                                        <li>Mayank</li>
+                                        <li>Om Kumar</li>
+                                        <li>Prince Raj</li>
+                                        <li>Suyash Lahure</li>
+                                    </ul>
+                                </section>
+
+                                <!-- Problem & Solution -->
+                                <section id="quickpost-problem" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">❗ The Problem</h2>
+                                    <p class="text-gray-700 dark:text-gray-300 mb-6">Fast-paced hackathons need a platform that is <strong>fast</strong>, <strong>simple</strong>, and <strong>engaging</strong>. Existing platforms are often too complex or slow.</p>
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">💡 Our Solution</h2>
+                                    <p class="text-gray-700 dark:text-gray-300">QuickPost is a lightweight platform enabling users to create, post, and interact with content instantly, prioritizing speed and simplicity for real-time engagement.</p>
+                                </section>
+
+                                <!-- Key Features -->
+                                <section id="quickpost-features" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🧩 Key Features</h2>
+                                    <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
+                                        <li>Instant Posting: Share ideas, code snippets, and updates quickly.</li>
+                                        <li>Community Interaction: Like, comment, and collaborate.</li>
+                                        <li>Scalable Backend: Built on Node.js for high traffic.</li>
+                                        <li>Modern UI: Clean, responsive interface.</li>
+                                        <li>AI-Powered Post Generation: Leverages Llama3 via Ollama.</li>
+                                    </ul>
+                                </section>
+
+                                <!-- Tech Stack -->
+                                <section id="quickpost-techstack" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🛠 Tech Stack</h2>
+                                    <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
+                                        <li>Frontend: Next.js, React, Tailwind CSS</li>
+                                        <li>Backend: Node.js, Next.js API Routes</li>
+                                        <li>AI/LLM: Llama3 via Ollama</li>
+                                        <li>Deployment: Vercel / App Hosting</li>
+                                    </ul>
+                                </section>
+
+                                <!-- Setup & Quick Start -->
+                                <section id="quickpost-setup" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">⚙️ Quick Start</h2>
+                                    <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto text-sm text-gray-800 dark:text-gray-200">
+git clone https://github.com/Harshvardhan-Asnade/QuickPost-Hackthon-Node-India.git
+npm install
+ollama run llama3
+npm run dev
+Open: http://localhost:3000
+                                    </pre>
+                                </section>
+
+                                <!-- Future Scope -->
+                                <section id="quickpost-future" class="scroll-mt-24">
+                                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">🚀 Future Scope</h2>
+                                    <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
+                                        <li>Enhanced AI features like context-aware replies.</li>
+                                        <li>User profiles & authentication.</li>
+                                        <li>Mobile application (iOS & Android).</li>
+                                        <li>Real-time feed with WebSocket integration.</li>
+                                    </ul>
+                                </section>
+
+                                <!-- Footer -->
+                                <div class="text-center border-t border-gray-200 dark:border-gray-700 pt-8">
+                                    <a href="https://github.com/Harshvardhan-Asnade/QuickPost-Hackthon-Node-India" class="text-primary font-semibold hover:underline">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Page -->
+            <section id="about" class="page">
+                <div class="max-w-3xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl text-center mb-8">About DevDocs</h2>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            DevDocs is a comprehensive documentation hub for all my development projects. It serves as a central repository for guides, API references, and technical documentation.
+                        </p>
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                            Each project featured here represents a unique challenge and learning opportunity. From blockchain applications to AI-powered platforms, these projects showcase different aspects of modern web development.
+                        </p>
+                        <p class="text-lg text-gray-700 dark:text-gray-300">
+                            The goal of DevDocs is to provide clear, accessible documentation that helps developers understand, implement, and extend these projects.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Page -->
+            <section id="contact" class="page">
+                <div class="max-w-2xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl text-center mb-8">Contact</h2>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+                        <form class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-medium hover:bg-primary/90 transition-colors">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 mt-12">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+                    <p>© 2024 DevDocs. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                        <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Page navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const backdrop = document.querySelector('.backdrop');
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                mobileMenu.classList.remove('open');
+                backdrop.classList.remove('open');
+            }
+            
+            // Add click event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update browser history
+                    history.pushState({page: pageId}, '', `#${pageId}`);
+                });
+            });
+            
+            // Handle browser back/forward buttons
+            window.addEventListener('popstate', function(e) {
+                if (e.state && e.state.page) {
+                    showPage(e.state.page);
+                } else {
+                    showPage('home');
+                }
+            });
+            
+            // Check for hash in URL on page load
+            if (window.location.hash) {
+                const pageId = window.location.hash.substring(1);
+                showPage(pageId);
+            } else {
+                showPage('home');
+            }
+            
+            // Add click handlers to project cards and buttons
+            const projectLinks = document.querySelectorAll('a[data-page]');
+            projectLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update browser history
+                    history.pushState({page: pageId}, '', `#${pageId}`);
+                });
+            });
+            
+            // Mobile menu functionality
+            mobileMenuToggle.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+                backdrop.classList.add('open');
+            });
+            
+            closeMenu.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                backdrop.classList.remove('open');
+            });
+            
+            backdrop.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                backdrop.classList.remove('open');
+            });
+            
+            // Dark mode toggle
+            darkModeToggle.addEventListener('click', function() {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            // Check for saved theme preference
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            
+            // Documentation sidebar navigation
+            const docLinks = document.querySelectorAll('.doc-sidebar a');
+            docLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // Update active state
+                        docLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Scroll to target
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Update active doc link on scroll
+            const docSections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', function() {
+                let current = '';
+                docSections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                docLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
